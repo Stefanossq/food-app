@@ -32,15 +32,22 @@ const recipeSchema = {
         },
         description: 'A list of key ingredients for the recipe.',
       },
+      instructions: {
+        type: Type.ARRAY,
+        items: {
+          type: Type.STRING,
+        },
+        description: 'A step-by-step list of instructions for preparing the dish.',
+      },
     },
-    required: ["recipeName", "description", "cookTime", "servings", "ingredients"],
+    required: ["recipeName", "description", "cookTime", "servings", "ingredients", "instructions"],
   },
 };
 
 
 export const getRecipesByIngredient = async (ingredient: string): Promise<Recipe[]> => {
   try {
-    const prompt = `Generate 3 diverse and delicious recipes that feature ${ingredient}. The recipes should be distinct from each other. For each recipe, provide a name, a short description, the cook time, the number of servings, and a list of key ingredients.`;
+    const prompt = `Generate 3 diverse and delicious recipes that feature ${ingredient}. The recipes should be distinct from each other. For each recipe, provide a name, a short description, the cook time, the number of servings, a list of key ingredients, and step-by-step instructions.`;
 
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash',
